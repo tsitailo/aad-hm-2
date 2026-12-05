@@ -1,0 +1,277 @@
+{
+  "runs": 5,
+  "scenarios": {
+    "plan-simple": {
+      "ok": "5/5",
+      "same_tools": "5/5",
+      "tool_sequence": [
+        "convert_currency",
+        "convert_currency",
+        "convert_currency",
+        "convert_currency",
+        "convert_currency"
+      ],
+      "same_actions": "5/5",
+      "actions": [
+        "finish",
+        "finish",
+        "finish",
+        "finish",
+        "finish"
+      ],
+      "same_plan_text": "5/5",
+      "plans": [
+        "convert_currency(1500, USD, EUR)",
+        "convert_currency(1500, USD, EUR)",
+        "convert_currency(1500, USD, EUR)",
+        "convert_currency(1500, USD, EUR)",
+        "convert_currency(1500, USD, EUR)"
+      ],
+      "missing_numbers": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "plan-complex": {
+      "ok": "5/5",
+      "same_tools": "5/5",
+      "tool_sequence": [
+        "convert_currency > calculate_compound_interest > calculate_compound_interest > convert_currency",
+        "convert_currency > calculate_compound_interest > calculate_compound_interest > convert_currency",
+        "convert_currency > calculate_compound_interest > calculate_compound_interest > convert_currency",
+        "convert_currency > calculate_compound_interest > calculate_compound_interest > convert_currency",
+        "convert_currency > calculate_compound_interest > calculate_compound_interest > convert_currency"
+      ],
+      "same_actions": "5/5",
+      "actions": [
+        "continue > continue > continue > finish",
+        "continue > continue > continue > finish",
+        "continue > continue > continue > finish",
+        "continue > continue > continue > finish",
+        "continue > continue > continue > finish"
+      ],
+      "same_plan_text": "5/5",
+      "plans": [
+        "convert_currency(10000, USD, UAH) | calculate_compound_interest(10000, 4, 5, 12, 0) | calculate_compound_interest(<попередній_результат>, 14, 5, 12, 0) | convert_currency(<попередній_результат>, UAH, USD)",
+        "convert_currency(10000, USD, UAH) | calculate_compound_interest(10000, 4, 5, 12, 0) | calculate_compound_interest(<попередній_результат>, 14, 5, 12, 0) | convert_currency(<попередній_результат>, UAH, USD)",
+        "convert_currency(10000, USD, UAH) | calculate_compound_interest(10000, 4, 5, 12, 0) | calculate_compound_interest(<попередній_результат>, 14, 5, 12, 0) | convert_currency(<попередній_результат>, UAH, USD)",
+        "convert_currency(10000, USD, UAH) | calculate_compound_interest(10000, 4, 5, 12, 0) | calculate_compound_interest(<попередній_результат>, 14, 5, 12, 0) | convert_currency(<попередній_результат>, UAH, USD)",
+        "convert_currency(10000, USD, UAH) | calculate_compound_interest(10000, 4, 5, 12, 0) | calculate_compound_interest(<попередній_результат>, 14, 5, 12, 0) | convert_currency(<попередній_результат>, UAH, USD)"
+      ],
+      "missing_numbers": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "plan-replan": {
+      "ok": "5/5",
+      "same_tools": "5/5",
+      "tool_sequence": [
+        "convert_currency > search_knowledge > calculate_compound_interest > calculate_compound_interest",
+        "convert_currency > search_knowledge > calculate_compound_interest > calculate_compound_interest",
+        "convert_currency > search_knowledge > calculate_compound_interest > calculate_compound_interest",
+        "convert_currency > search_knowledge > calculate_compound_interest > calculate_compound_interest",
+        "convert_currency > search_knowledge > calculate_compound_interest > calculate_compound_interest"
+      ],
+      "same_actions": "5/5",
+      "actions": [
+        "continue > replan > continue > finish",
+        "continue > replan > continue > finish",
+        "continue > replan > continue > finish",
+        "continue > replan > continue > finish",
+        "continue > replan > continue > finish"
+      ],
+      "same_plan_text": "5/5",
+      "plans": [
+        "convert_currency(20000, USD, UAH) | search_knowledge(ліміт гарантування вкладів ФГВФО) | calculate_compound_interest(600000, 14, 2, 12, 0) | calculate_compound_interest(230000, 14, 2, 12, 0)",
+        "convert_currency(20000, USD, UAH) | search_knowledge(ліміт гарантування вкладів ФГВФО) | calculate_compound_interest(600000, 14, 2, 12, 0) | calculate_compound_interest(230000, 14, 2, 12, 0)",
+        "convert_currency(20000, USD, UAH) | search_knowledge(ліміт гарантування вкладів ФГВФО) | calculate_compound_interest(600000, 14, 2, 12, 0) | calculate_compound_interest(230000, 14, 2, 12, 0)",
+        "convert_currency(20000, USD, UAH) | search_knowledge(ліміт гарантування вкладів ФГВФО) | calculate_compound_interest(600000, 14, 2, 12, 0) | calculate_compound_interest(230000, 14, 2, 12, 0)",
+        "convert_currency(20000, USD, UAH) | search_knowledge(ліміт гарантування вкладів ФГВФО) | calculate_compound_interest(600000, 14, 2, 12, 0) | calculate_compound_interest(230000, 14, 2, 12, 0)"
+      ],
+      "missing_numbers": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "rag-knowledge": {
+      "ok": "5/5",
+      "same_tools": "5/5",
+      "tool_sequence": [
+        "search_knowledge > search_knowledge",
+        "search_knowledge > search_knowledge",
+        "search_knowledge > search_knowledge",
+        "search_knowledge > search_knowledge",
+        "search_knowledge > search_knowledge"
+      ],
+      "same_actions": "5/5",
+      "actions": [
+        "continue > finish",
+        "continue > finish",
+        "continue > finish",
+        "continue > finish",
+        "continue > finish"
+      ],
+      "same_plan_text": "5/5",
+      "plans": [
+        "search_knowledge(ліміт гарантування вкладів ФГВФО у мирний час) | search_knowledge(оподаткування відсотків за депозитом)",
+        "search_knowledge(ліміт гарантування вкладів ФГВФО у мирний час) | search_knowledge(оподаткування відсотків за депозитом)",
+        "search_knowledge(ліміт гарантування вкладів ФГВФО у мирний час) | search_knowledge(оподаткування відсотків за депозитом)",
+        "search_knowledge(ліміт гарантування вкладів ФГВФО у мирний час) | search_knowledge(оподаткування відсотків за депозитом)",
+        "search_knowledge(ліміт гарантування вкладів ФГВФО у мирний час) | search_knowledge(оподаткування відсотків за депозитом)"
+      ],
+      "missing_numbers": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "rag-calc": {
+      "ok": "5/5",
+      "same_tools": "5/5",
+      "tool_sequence": [
+        "convert_currency",
+        "convert_currency",
+        "convert_currency",
+        "convert_currency",
+        "convert_currency"
+      ],
+      "same_actions": "5/5",
+      "actions": [
+        "finish",
+        "finish",
+        "finish",
+        "finish",
+        "finish"
+      ],
+      "same_plan_text": "5/5",
+      "plans": [
+        "convert_currency(1500, USD, EUR)",
+        "convert_currency(1500, USD, EUR)",
+        "convert_currency(1500, USD, EUR)",
+        "convert_currency(1500, USD, EUR)",
+        "convert_currency(1500, USD, EUR)"
+      ],
+      "missing_numbers": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "hitl-approve": {
+      "ok": "5/5",
+      "same_tools": "5/5",
+      "tool_sequence": [
+        "transfer_funds",
+        "transfer_funds",
+        "transfer_funds",
+        "transfer_funds",
+        "transfer_funds"
+      ],
+      "same_actions": "5/5",
+      "actions": [
+        "finish",
+        "finish",
+        "finish",
+        "finish",
+        "finish"
+      ],
+      "same_plan_text": "5/5",
+      "plans": [
+        "transfer_funds(UA123456, UA654321, 5000, UAH)",
+        "transfer_funds(UA123456, UA654321, 5000, UAH)",
+        "transfer_funds(UA123456, UA654321, 5000, UAH)",
+        "transfer_funds(UA123456, UA654321, 5000, UAH)",
+        "transfer_funds(UA123456, UA654321, 5000, UAH)"
+      ],
+      "missing_numbers": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "hitl-reject": {
+      "ok": "5/5",
+      "same_tools": "5/5",
+      "tool_sequence": [
+        "transfer_funds",
+        "transfer_funds",
+        "transfer_funds",
+        "transfer_funds",
+        "transfer_funds"
+      ],
+      "same_actions": "5/5",
+      "actions": [
+        "finish > finish",
+        "finish > finish",
+        "finish > finish",
+        "finish > finish",
+        "finish > finish"
+      ],
+      "same_plan_text": "5/5",
+      "plans": [
+        "transfer_funds(UA111111, UA222222, 20000, UAH)",
+        "transfer_funds(UA111111, UA222222, 20000, UAH)",
+        "transfer_funds(UA111111, UA222222, 20000, UAH)",
+        "transfer_funds(UA111111, UA222222, 20000, UAH)",
+        "transfer_funds(UA111111, UA222222, 20000, UAH)"
+      ],
+      "missing_numbers": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "hitl-edit": {
+      "ok": "5/5",
+      "same_tools": "5/5",
+      "tool_sequence": [
+        "transfer_funds",
+        "transfer_funds",
+        "transfer_funds",
+        "transfer_funds",
+        "transfer_funds"
+      ],
+      "same_actions": "5/5",
+      "actions": [
+        "finish",
+        "finish",
+        "finish",
+        "finish",
+        "finish"
+      ],
+      "same_plan_text": "5/5",
+      "plans": [
+        "transfer_funds(UA999001, UA999002, 5000, EUR)",
+        "transfer_funds(UA999001, UA999002, 5000, EUR)",
+        "transfer_funds(UA999001, UA999002, 5000, EUR)",
+        "transfer_funds(UA999001, UA999002, 5000, EUR)",
+        "transfer_funds(UA999001, UA999002, 5000, EUR)"
+      ],
+      "missing_numbers": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    }
+  }
+}

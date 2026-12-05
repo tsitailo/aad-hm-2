@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Векторна база відтворюється knowledge.py; файл стану агента здається
+chroma_db/
+*.db-journal
+*.db-wal
+*.db-shm
